@@ -1,0 +1,116 @@
+/* ============================================================================
+   设计系统 Token —— 静谧漫游 · Editorial Luxury Travel
+   灵感参考：Aman / Belmond / Monocle Travel / 现代精品杂志排版
+   ============================================================================ */
+
+:root {
+  /* ---------- 画布与表面 ---------- */
+  /* 暖白宣纸 / 画廊亚麻底 */
+  --paper: #f6f4ef;
+  /* 抬升的纯瓷白卡片与表单面 */
+  --sheet: #ffffff;
+  /* 温润洞石次级表面（信息条、悬浮底、胶囊底） */
+  --sheet-subtle: #efeae0;
+  /* 柔和交互悬浮态 */
+  --sheet-hover: #f9f7f3;
+  /* 深邃柏松墨黑（行程档案顶栏、高端强调面） */
+  --obsidian: #131c18;
+  --obsidian-soft: #1d2a24;
+
+  /* ---------- 墨色层次（均符合 WCAG 2.1 AA 对比度） ---------- */
+  --ink: #151b18;
+  --ink-mid: #4e5752;
+  --ink-faint: #66706a;
+  --ink-on-dark: #f6f4ef;
+  --ink-on-dark-muted: rgba(246, 244, 239, 0.72);
+
+  /* ---------- 品牌色与状态色 ---------- */
+  /* 深柏松绿：品牌主操作、选中态、路线导线 */
+  --signal: #1b4d3e;
+  --signal-dark: #12372c;
+  --signal-tint: #e6efea;
+  --signal-border: rgba(27, 77, 62, 0.24);
+
+  /* 哑光香槟金：克制的高端编排重音（编号、标签、细节装饰线） */
+  --brass: #967244;
+  --brass-light: #d6b888;
+  --brass-tint: #f4ece0;
+
+  /* 陶土绛红：仅用于错误、降级与警示 */
+  --rust: #9b343e;
+  --rust-tint: #f8ebeb;
+  --rust-border: rgba(155, 52, 62, 0.24);
+
+  /* ---------- 边框与分隔线 ---------- */
+  --rule: rgba(21, 27, 24, 0.09);
+  --rule-mid: rgba(21, 27, 24, 0.16);
+  --rule-strong: rgba(21, 27, 24, 0.28);
+
+  /* ---------- 圆角体系 ---------- */
+  --radius-xs: 6px;
+  --radius-control: 10px;
+  --radius-surface: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* ---------- 轻柔多层阴影 ---------- */
+  --shadow-xs: 0 1px 2px rgba(19, 28, 24, 0.04);
+  --shadow-sm: 0 1px 2px rgba(19, 28, 24, 0.04),
+    0 4px 14px -2px rgba(19, 28, 24, 0.05);
+  --shadow-md: 0 2px 6px rgba(19, 28, 24, 0.04),
+    0 14px 36px -8px rgba(19, 28, 24, 0.08);
+  --shadow-lg: 0 8px 24px -4px rgba(19, 28, 24, 0.08),
+    0 28px 60px -14px rgba(19, 28, 24, 0.14);
+
+  /* ---------- 字体体系 ---------- */
+  /* 展示与标题：优先中文思源宋体与等高衬线数字，英文优雅衔接 Cormorant Garamond */
+  --font-display: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC',
+    'Cormorant Garamond', 'STZhongsong', Georgia, serif;
+  /* 正文与控件：清晰现代无衬线 */
+  --font-body: 'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+
+  /* ---------- 字阶 ---------- */
+  --text-display: clamp(2.125rem, 3.6vw, 3.125rem);
+  --text-h1: clamp(1.75rem, 2.5vw, 2.25rem);
+  --text-h2: 1.5rem;
+  --text-h3: 1.1875rem;
+  --text-body: 0.9375rem; /* 15px：高端桌面端最精致的阅读体量 */
+  --text-meta: 0.8125rem; /* 13px */
+  --text-xs: 0.75rem; /* 12px */
+
+  --leading-display: 1.12;
+  --leading-tight: 1.28;
+  --leading-normal: 1.58;
+  --leading-relaxed: 1.78;
+
+  --measure: 38em;
+
+  /* ---------- 间距（4px/8px 模数） ---------- */
+  --gap-1: 0.25rem;
+  --gap-2: 0.5rem;
+  --gap-3: 0.75rem;
+  --gap-4: 1rem;
+  --gap-5: 1.5rem;
+  --gap-6: 2rem;
+  --gap-7: 3rem;
+  --gap-8: 4rem;
+
+  /* ---------- 布局 ---------- */
+  --page-max: 1240px;
+  --header-h: 64px;
+  --hit-min: 44px;
+
+  /* ---------- 动效 ---------- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-base: 240ms;
+  --dur-slow: 520ms;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --paper: #f8f6f2;
+    --sheet: #ffffff;
+  }
+}
