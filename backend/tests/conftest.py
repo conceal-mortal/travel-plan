@@ -16,10 +16,8 @@ os.environ.setdefault("LLM_BASE_URL", "https://api.deepseek.com")
 os.environ.setdefault("LLM_MODEL_ID", "deepseek-chat")
 os.environ.setdefault("UNSPLASH_ACCESS_KEY", "test-unsplash-key")
 os.environ.setdefault("LOG_LEVEL", "WARNING")
-# 限流中间件默认关闭：同一 TestClient 在 60 秒窗口内会打上百次 /api/ 请求，
-# 开着会把正常用例变成 429。限流本身有专门的用例（test_api.py::TestRateLimit）
-# 通过直接构造中间件来验证。
 os.environ.setdefault("RATE_LIMIT_PER_MINUTE", "0")
+os.environ.setdefault("AMAP_MIN_INTERVAL", "0")
 
 from collections.abc import Iterator  # noqa: E402
 
@@ -40,15 +38,16 @@ from app.models.schemas import (  # noqa: E402
 @pytest.fixture(autouse=True)
 def _clean_caches() -> Iterator[None]:
     """每个用例前后清空单例缓存，避免用例间互相污染。"""
-    from app.services.amap_service import close_amap_client
-
     reset_settings_cache()
     yield
     reset_settings_cache()
-    # 异步 close 在同步夹具里无法 await，直接丢弃引用即可（httpx 连接由 GC 回收）
     import app.services.amap_service as amap_module
+    import app.services.trip_planner_service as planner_module
+    import app.services.unsplash_service as unsplash_module
 
     amap_module._client = None
+    unsplash_module._service = None
+    planner_module._service = None
 
 
 @pytest.fixture

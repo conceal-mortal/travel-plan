@@ -40,10 +40,13 @@ export default defineConfig({
     // 只在结果页用到，拆开后首页 JS 体积明显下降（移动端首屏更快）。
     rollupOptions: {
       output: {
-        manualChunks: {
-          'vendor-vue': ['vue', 'vue-router'],
-          'vendor-map': ['@amap/amap-jsapi-loader'],
-          'vendor-export': ['html2canvas', 'jspdf']
+        manualChunks(id) {
+          if (id.includes('node_modules/vue') || id.includes('node_modules/@vue') || id.includes('node_modules/vue-router')) {
+            return 'vendor-vue'
+          }
+          if (id.includes('node_modules/@amap')) {
+            return 'vendor-map'
+          }
         }
       }
     }
